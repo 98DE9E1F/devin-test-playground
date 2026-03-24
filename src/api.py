@@ -40,7 +40,7 @@ def calculate(req: CalculateRequest):
     operators = {
         "add": (calc.add, "+"),
         "subtract": (calc.subtract, "-"),
-        "multiply": (calc.multiply, "x"),
+        "multiply": (calc.multiply, "*"),
         "divide": (calc.divide, "/"),
     }
 
