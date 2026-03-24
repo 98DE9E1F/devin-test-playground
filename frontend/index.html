@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devin Test Playground</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Devin Test Playground</h1>
+        <p>A simple calculator to test Devin's capabilities</p>
+    </header>
+
+    <main>
+        <section class="calculator">
+            <h2>Calculator</h2>
+            <div class="input-group">
+                <input type="number" id="num1" placeholder="Number 1" value="0">
+                <select id="operator">
+                    <option value="add">+</option>
+                    <option value="subtract">-</option>
+                    <option value="multiply">x</option>
+                    <option value="divide">/</option>
+                </select>
+                <input type="number" id="num2" placeholder="Number 2" value="0">
+                <button id="calculate" onclick="calculate()">Calculate</button>
+            </div>
+            <div id="result" class="result">Result: --</div>
+        </section>
+
+        <section class="history">
+            <h2>History</h2>
+            <ul id="history-list"></ul>
+            <button onclick="clearHistory()">Clear History</button>
+        </section>
+
+        <section class="tasks">
+            <h2>Test Tasks for Devin</h2>
+            <ul>
+                <li>Fix bugs in the Python code</li>
+                <li>Add new features</li>
+                <li>Improve this frontend UI</li>
+                <li>Add dark mode</li>
+                <li>Write more tests</li>
+                <li>Set up CI/CD</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>Built for testing <a href="https://devin.ai">Devin AI</a></p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
