@@ -1,61 +1,66 @@
 /**
  * Simple calculator app for Devin Test Playground.
+ * All calculations are performed by the backend API.
  */
 
-const history = [];
+const API_BASE = "http://localhost:8000";
 
-function calculate() {
+async function calculate() {
     const num1 = parseFloat(document.getElementById("num1").value);
     const num2 = parseFloat(document.getElementById("num2").value);
     const operator = document.getElementById("operator").value;
 
-    let result;
-    let symbol;
+    const resultDiv = document.getElementById("result");
+    resultDiv.textContent = "Calculating...";
 
-    switch (operator) {
-        case "add":
-            result = num1 + num2;
-            symbol = "+";
-            break;
-        case "subtract":
-            result = num1 - num2;
-            symbol = "-";
-            break;
-        case "multiply":
-            result = num1 * num2;
-            symbol = "x";
-            break;
-        case "divide":
-            if (num2 === 0) {
-                document.getElementById("result").textContent = "Error: Division by zero!";
-                return;
-            }
-            result = num1 / num2;
-            symbol = "/";
-            break;
-        default:
+    try {
+        const response = await fetch(`${API_BASE}/api/calculate`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ num1, num2, operator }),
+        });
+
+        if (!response.ok) {
+            const error = await response.json();
+            resultDiv.textContent = `Error: ${error.detail}`;
             return;
+        }
+
+        const data = await response.json();
+        resultDiv.textContent = `Result: ${data.result}`;
+        await loadHistory();
+    } catch (err) {
+        resultDiv.textContent = `Error: Cannot connect to backend (${err.message})`;
     }
-
-    const entry = `${num1} ${symbol} ${num2} = ${result}`;
-    history.push(entry);
-
-    document.getElementById("result").textContent = `Result: ${result}`;
-    updateHistory();
 }
 
-function updateHistory() {
-    const list = document.getElementById("history-list");
-    list.innerHTML = "";
+async function loadHistory() {
+    try {
+        const response = await fetch(`${API_BASE}/api/history`);
+        if (!response.ok) return;
 
-    history.forEach(function (entry) {
-        const li = document.createElement("li");
-        li.textContent = entry;
-        list.appendChild(li);
-    });
+        const data = await response.json();
+        const list = document.getElementById("history-list");
+        list.innerHTML = "";
+
+        data.history.forEach(function (entry) {
+            const li = document.createElement("li");
+            li.textContent = entry;
+            list.appendChild(li);
+        });
+    } catch (err) {
+        console.error("Failed to load history:", err);
+    }
 }
 
-function clearHistory() {
-    history.length = 0;
-    updateHistory();
+async function clearHistory() {
+    try {
+        await fetch(`${API_BASE}/api/history`, { method: "DELETE" });
+        await loadHistory();
+    } catch (err) {
+        console.error("Failed to clear history:", err);
+    }
 }
+
+// Load history on page load
+document.addEventListener("DOMContentLoaded", loadHistory);
